@@ -1,0 +1,161 @@
+/* GERAL */
+body { font-family: 'Segoe UI', sans-serif; padding: 20px; background-color: #f0f2f5; color: #333; margin: 0; }
+.container { max-width: 1200px; margin: 0 auto; }
+#print-header, #print-area { display: none; }
+.hidden { display: none !important; }
+
+/* HEADER */
+.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+/* CARDS */
+.card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; border: 1px solid #e1e4e8; }
+.subtitle { color: #666; font-size: 0.9em; margin-top: -10px; margin-bottom: 20px; }
+
+/* INPUTS & BOTOES */
+.input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+input { padding: 8px 12px; border: 1px solid #ced4da; border-radius: 6px; outline: none; transition: border 0.2s; }
+input:focus { border-color: #007bff; box-shadow: 0 0 0 3px rgba(0,123,255,0.1); }
+button { padding: 10px 16px; cursor: pointer; border: none; border-radius: 6px; font-weight: 600; color: white; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+button:active { transform: scale(0.98); }
+
+.btn-green { background: #28a745; }
+.btn-blue { background: #007bff; }
+.btn-purple { background: #6f42c1; }
+.btn-dark { background: #343a40; }
+.btn-red-outline { background: transparent; border: 1px solid #dc3545; color: #dc3545; }
+.btn-red-outline:hover { background: #dc3545; color: white; }
+.btn-gray { background: #6c757d; font-size: 0.8em; padding: 5px 10px; }
+.full-width { width: 100%; padding: 15px; font-size: 1.1em; }
+
+/* AREA DE CRIAÇÃO DE FLUXO */
+.flow-creation-wrapper { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.flow-inputs { display: flex; flex: 1; gap: 10px; }
+.flow-inputs input { flex: 1; }
+.sumo-input { border-color: #6f42c1; } 
+.sumo-input::placeholder { color: #bca0e6; }
+.hint-text { font-size: 0.8em; color: #777; margin-bottom: 15px; }
+
+/* BARRA VEICULOS E ABAS */
+.active-vehicles-bar { background: #f8f9fa; display: flex; justify-content: space-between; padding: 10px; align-items: center; }
+.tag { background: #e9ecef; padding: 4px 10px; border-radius: 12px; margin-right: 5px; border: 1px solid #ced4da; font-size: 0.85em; }
+.tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+.tab-btn { background: #e0e0e0; color: #555; border-radius: 6px; padding: 10px 20px;}
+.tab-btn.active { background: #007bff; color: white; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* TABELA E CONTAGEM */
+.time-panel { display: flex; gap: 15px; align-items: flex-end; background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 0.75em; font-weight: bold; color: #6c757d; text-transform: uppercase; }
+.actions-right { margin-left: auto; display: flex; gap: 10px; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+th { background: #343a40; color: white; padding: 15px; text-align: center; }
+th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; text-align: left; padding-left: 20px; }
+th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+td { background: white; padding: 8px; vertical-align: middle; border-top: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6; height: 80px; }
+td:first-child { border-left: 1px solid #dee2e6; border-top-left-radius: 8px; border-bottom-left-radius: 8px; width: 300px; }
+td:last-child { border-right: 1px solid #dee2e6; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+/* CELULA DE NOME E SUMO INFO */
+.flow-cell-wrapper { display: flex; flex-direction: column; gap: 5px; justify-content: center; }
+.flow-header { display: flex; align-items: center; }
+.flow-name { font-weight: 600; font-size: 1.1em; color: #333; margin-left: 5px; }
+.flow-times { display: flex; align-items: center; gap: 5px; font-size: 0.8em; color: #666; margin-top: 5px; }
+.time-input { width: 65px; padding: 2px; border: 1px solid #ddd; border-radius: 4px; color: #444; }
+
+/* BOTOES DE CONTAGEM */
+.counter-box { display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); height: 100%; min-width: 60px; cursor: pointer; user-select: none; transition: transform 0.1s; }
+.counter-box:active { transform: translateY(2px); box-shadow: none; }
+.key-hint { font-size: 0.7em; font-weight: bold; color: #6c757d; background: #e9ecef; padding: 1px 6px; border-radius: 10px; margin-bottom: 2px; }
+.count-val { font-size: 1.6em; font-weight: 800; color: #212529; }
+.total-cell { font-size: 1.4em; font-weight: bold; color: #333; text-align: center; }
+
+/* ESTILOS DE ROTA EDITÁVEIS */
+.sumo-mini-input { width: 90px; padding: 2px 5px; font-size: 0.85em; border: 1px solid #d0bfff; border-radius: 4px; color: #4a148c; background: #fdfbff; font-family: monospace; }
+.sumo-mini-input:focus { border-color: #6f42c1; background: #fff; outline: none; }
+.flow-sumo-info { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+
+/* ESTADOS DA LINHA */
+tr.active-row td { background-color: #e6fffa !important; border-color: #00b894 !important; border-top-width: 2px; border-bottom-width: 2px; }
+tr.locked-row td { background-color: #f8f9fa !important; opacity: 0.7; }
+body.subtract-mode { background-color: #fff0f1; }
+
+/* COMPONENTES DO MAPA */
+.fab-map {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background: #6f42c1;
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 2000;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+.fab-map:hover { transform: scale(1.1); }
+
+.map-modal {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 600px;
+    height: 450px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 2001;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid #343a40;
+    resize: both;
+}
+
+.map-modal-header {
+    background: #343a40;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.map-modal-body {
+    padding: 0;
+    overflow: hidden;
+    flex: 1;
+    background: #222;
+    position: relative;
+    cursor: grab;
+}
+.map-modal-body:active { cursor: grabbing; }
+
+#map-display {
+    position: absolute;
+    transform-origin: 0 0;
+    transition: transform 0.05s ease-out;
+    pointer-events: none;
+}
+
+/* SEMÁFOROS (TLS) */
+.tls-card { background: #f8f9fa; border: 1px solid #dee2e6; border-left: 5px solid #ffc107; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+.tls-header { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; }
+.phase-row { display: flex; gap: 10px; margin-bottom: 5px; align-items: center; }
+.state-input { font-family: 'Courier New', monospace; letter-spacing: 2px; font-weight: bold; flex: 1; }
+
+/* PRINT */
+@media print {
+    .no-print, button, .tabs, .header-actions, #setup-panel { display: none !important; }
+    #print-header, #print-area { display: block; }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Master - SUMO Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div id="print-header">
+        <h1>RELATÓRIO TÉCNICO DE TRÁFEGO</h1>
+        <div class="print-meta">
+            <p><b>Local:</b> <span id="print-location"></span></p>
+            <p><b>Data:</b> <span id="print-date"></span></p>
+            <p><b>Fator:</b> <span id="print-factor"></span></p>
+        </div>
+        <hr>
+    </div>
+
+    <div class="container no-print">
+        <header class="main-header">
+            <h1>🚦 Traffic Master <span style="font-size:0.6em; color:#777">Modular V3.1 (TLS)</span></h1>
+            <div class="header-actions">
+                <span id="save-status" style="display:none; color:green; font-weight:bold; margin-right:10px;">✅ Salvo</span>
+                <button class="btn-red-outline" onclick="clearAllData()">🗑️ Limpar Tudo</button>
+            </div>
+        </header>
+
+        <div id="setup-panel" class="card">
+            <h2>🛠️ 1. Cadastro de Veículos</h2>
+            <p class="subtitle">Defina o que será contado (Ex: Carro, Moto, Caminhão).</p>
+            
+            <div class="input-group">
+                <input type="text" id="input-vehicle" placeholder="Nome (Ex: Moto)" style="width: 200px;">
+                <input type="text" id="input-key" placeholder="Tecla" maxlength="1" style="width: 60px; text-align: center; text-transform: lowercase;">
+                <button class="btn-green" onclick="addVehicle()">+ Adicionar</button>
+            </div>
+            
+            <div id="vehicle-list"></div>
+            <button class="btn-blue full-width" onclick="finishSetup()">Confirmar e Iniciar</button>
+        </div>
+
+        <div id="count-panel" class="hidden">
+            
+            <div class="active-vehicles-bar card">
+                <div id="active-vehicle-list" style="display: flex; gap: 5px; flex-wrap: wrap;"></div>
+                <button class="btn-small btn-gray" onclick="reconfigureKeys()">⚙️ Teclas</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('tab-collection')">📝 Coleta de Fluxo</button>
+                <button class="tab-btn" onclick="switchTab('tab-tls')">🚦 Semáforos</button>
+                <button class="tab-btn" onclick="switchTab('tab-dashboard')">📊 Gráficos</button>
+            </div>
+
+            <div id="tab-collection" class="tab-content active">
+                <div class="card">
+                    <div class="time-panel">
+                        <div class="form-group" style="flex: 2;">
+                            <label>Local / Cruzamento</label>
+                            <input type="text" id="input-location" placeholder="Ex: Av. Brasil" onchange="autoSave()">
+                        </div>
+                        <div class="form-group">
+                            <label>Data</label>
+                            <input type="date" id="report-date" onchange="autoSave()">
+                        </div>
+                        <div class="form-group">
+                            <label>Fator</label>
+                            <input type="number" id="input-factor" value="1" min="1" step="0.1" style="width:60px;" onchange="updateAllTables(); autoSave()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Modo (-)</label>
+                            <div class="mode-switch-container">
+                                <input type="checkbox" id="subtract-mode" class="toggle-checkbox" onchange="toggleModeStyle()">
+                                <label for="subtract-mode" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="actions-right">
+                            <button class="btn-dark" style="background:#343a40;" onclick="exportSumoConfig()">⚙️ Gerar Config</button>
+                            <button class="btn-orange" style="background:#fd7e14; color:white;" onclick="exportSumoXML()">🚀 XML (Rota)</button>
+                            <button class="btn-purple" onclick="exportSumoCSV()">💾 CSV SUMO</button>
+                            <button class="btn-dark" onclick="exportGeneralCSV()">📄 CSV Excel</button>
+                        </div>
+                    </div>
+
+                    <div class="flow-creation-wrapper">
+                        <div class="flow-inputs">
+                            <input type="text" id="input-flow" placeholder="Nome (Opcional)">
+                            <input type="text" id="input-flow-from" placeholder="Edge Origem" class="sumo-input">
+                            <input type="text" id="input-flow-to" placeholder="Edge Destino" class="sumo-input">
+                        </div>
+                        <button class="btn-green" onclick="addFlow()">+ Criar Rota</button>
+                    </div>
+                    
+                    <p class="hint-text">* Use <b>Setas ↑ ↓</b> para navegar e as <b>Teclas</b> configuradas para contar.</p>
+
+                    <table id="main-table">
+                        <thead><tr id="table-header"><th>Rota / Horário</th></tr></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-tls" class="tab-content">
+                <div class="card">
+                    <h2>Gerenciador de Semáforos (Traffic Lights)</h2>
+                    <p class="subtitle">Configure os ciclos dos cruzamentos e gere o arquivo <code>.add.xml</code> para o SUMO.</p>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <button class="btn-green" onclick="addTLS()">+ Novo Semáforo</button>
+                    </div>
+
+                    <div id="tls-list-container"></div>
+
+                    <hr style="margin: 20px 0;">
+                    <button class="btn-orange full-width" onclick="exportTLSXML()">💾 Baixar semaforos.add.xml</button>
+                </div>
+            </div>
+
+            <div id="tab-dashboard" class="tab-content">
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <button class="btn-blue" onclick="printReport()">🖨️ Imprimir PDF</button>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Total por Veículo</h3>
+                        <div class="chart-container"><canvas id="chart-pie"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <h3>Resumo</h3>
+                        <div id="executive-summary" style="margin-top: 20px;"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="print-area"></div>
+
+    <button id="fab-map" class="fab-map no-print" onclick="toggleMap()">🗺️</button>
+
+    <div id="map-modal" class="map-modal no-print" style="display: none;">
+        <div class="map-modal-header">
+            <span>🗺️ Mapa de Referência</span>
+            <div class="map-controls">
+                <input type="file" id="map-upload" accept="image/*" style="display:none" onchange="loadMapImage(event)">
+                <button class="btn-small btn-gray" onclick="document.getElementById('map-upload').click()">📁 Abrir</button>
+                <button class="btn-small btn-red-outline" onclick="toggleMap()">✖</button>
+            </div>
+        </div>
+        <div class="map-modal-body">
+            <img id="map-display" src="" alt="Mapa" style="display: none;">
+            <p id="map-placeholder" style="color: #999; text-align: center; padding: 20px;">Clique em Abrir para carregar o mapa.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
